@@ -1,263 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4-Idiomas — Verbo do Dia</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:16px;background:#101b30;color:#fff;font-family:Arial,sans-serif}
-main{max-width:950px;margin:auto}
-h1{color:#91c8ff}
-nav,.botoes{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-nav a,button{background:#2675d8;color:white;border:0;border-radius:9px;padding:11px;text-decoration:none;font-size:15px}
-section{background:#192b49;border-radius:14px;padding:16px;margin:15px 0}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-input,textarea{width:100%;padding:10px;border:1px solid #8498b3;border-radius:8px;background:white;color:#17253b;font-size:16px}
-textarea{min-height:110px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dica{color:#c0d0e5;font-size:14px}
-#status{color:#9ce6b2}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#101b30;color:#fff;font-family:Arial,sans-serif}main{max-width:950px;margin:auto}h1{color:#91c8ff}nav,.botoes{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}nav a,button{background:#2675d8;color:white;border:0;border-radius:9px;padding:11px;text-decoration:none;font-size:15px;cursor:pointer}section{background:#192b49;border-radius:14px;padding:16px;margin:15px 0}label{display:block;margin:12px 0 5px;font-weight:bold}input,textarea{width:100%;padding:10px;border:1px solid #8498b3;border-radius:8px;background:white;color:#17253b;font-size:16px}textarea{min-height:155px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dica{color:#c0d0e5;font-size:14px}#status{color:#9ce6b2}@media(max-width:650px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<main>
-<h1>📚 4-Idiomas</h1>
-<h2>📖 Verbo do Dia</h2>
-<nav>
-<a href="index.html">🏠 Artigos</a>
-<a href="musicas-v44.html">🎵 Músicas</a>
-<a href="frases.html">💬 Frases</a>
-<a href="verbos.html">📖 Verbos</a>
-<a href="gramatica.html">📝 Gramática</a>
-<a href="pronuncia.html">🎯 Desafios</a>
-</nav>
-<section>
-<label>📅 Data do estudo</label>
-<input type="date" id="data">
-<div class="botoes">
-<button onclick="mudarDia(-1)">⬅️ Dia anterior</button>
-<button onclick="mudarDia(1)">Próximo dia ➡️</button>
-</div>
-<p class="dica">Lições preparadas aparecem automaticamente. Suas alterações são salvas neste navegador.</p>
-<p id="status"></p>
-</section>
-<section>
-<h2>🌍 O mesmo verbo em quatro idiomas</h2>
-<div class="grid">
-<div><label>🇧🇷 Português</label><input id="verbo-pt"></div>
-<div><label>🇬🇧 Inglês</label><input id="verbo-en"></div>
-<div><label>🇫🇷 Francês</label><input id="verbo-fr"></div>
-<div><label>🇪🇸 Espanhol</label><input id="verbo-es"></div>
-</div>
-</section>
+<body><main>
+<h1>📚 4-Idiomas</h1><h2>📖 Verbo do Dia</h2>
+<nav><a href="index.html">🏠 Artigos</a><a href="musicas-v44.html">🎵 Músicas</a><a href="frases.html">💬 Frases</a><a href="verbos.html">📖 Verbos</a><a href="gramatica.html">📝 Gramática</a><a href="pronuncia.html">🎯 Desafios</a></nav>
+<section><label>📅 Data do estudo</label><input type="date" id="data"><div class="botoes"><button type="button" id="anterior">⬅️ Dia anterior</button><button type="button" id="proximo">Próximo dia ➡️</button></div><p class="dica">Lições automáticas, com conjugação completa. Suas alterações são salvas neste navegador.</p><p id="status"></p></section>
+<section><h2>🌍 O mesmo verbo em quatro idiomas</h2><div class="grid"><div><label>🇧🇷 Português</label><input id="verbo-pt"></div><div><label>🇬🇧 Inglês</label><input id="verbo-en"></div><div><label>🇫🇷 Francês</label><input id="verbo-fr"></div><div><label>🇪🇸 Espanhol</label><input id="verbo-es"></div></div></section>
 <div id="idiomas"></div>
-<section>
-<h2>🔎 Gramática comparada</h2>
-<label>Semelhanças e diferenças</label>
-<textarea id="comparacao"></textarea>
-<label>💡 Dicas para memorizar</label>
-<textarea id="dicas"></textarea>
-</section>
-<section>
-<button onclick="salvar()">💾 Salvar agora</button>
-<button onclick="restaurar()">🔄 Restaurar lição preparada</button>
-</section>
-</main>
-<script>
-const nomes=[
-["pt","🇧🇷 Português"],
-["en","🇬🇧 Inglês"],
-["fr","🇫🇷 Francês"],
-["es","🇪🇸 Espanhol"]
-];
-const tempos=["presente","passado","futuro"];
+<section><h2>🔎 Gramática comparada</h2><label>Semelhanças e diferenças</label><textarea id="comparacao"></textarea><label>💡 Dicas para memorizar</label><textarea id="dicas"></textarea></section>
+<section><button type="button" id="salvar">💾 Salvar agora</button><button type="button" id="restaurar">🔄 Restaurar lição preparada</button></section>
+</main><script>
+const nomes=[['pt','🇧🇷 Português'],['en','🇬🇧 Inglês'],['fr','🇫🇷 Francês'],['es','🇪🇸 Espanhol']];
+const tempos=['presente','passado','futuro'];
+// Em cada idioma, as listas seguem a ordem dos pronomes indicada abaixo.
+const pronomes={
+pt:['Eu','Tu','Você','Ele','Ela','Nós','Vós','Vocês','Eles','Elas'],
+en:['I','You','He','She','It','We','You (plural)','They'],
+fr:['Je','Tu','Il','Elle','On','Nous','Vous','Ils','Elles'],
+es:['Yo','Tú','Él','Ella','Usted','Nosotros','Vosotros','Ellos','Ellas','Ustedes']
+};
+// Cada lição: infinitivos, formas do presente, passado e futuro, e exemplos.
 const banco=[
-{
-v:["estudar","to study","étudier","estudiar"],
-pt:["Eu estudo\nVocê estuda\nNós estudamos\nEles estudam","Eu estudei\nVocê estudou\nNós estudamos\nEles estudaram","Eu estudarei\nVocê estudará\nNós estudaremos\nEles estudarão","Eu estudo todos os dias."],
-en:["I study\nYou study\nWe study\nThey study","I studied\nYou studied\nWe studied\nThey studied","I will study\nYou will study\nWe will study\nThey will study","I study every day."],
-fr:["J'étudie\nTu étudies\nNous étudions\nIls étudient","J'ai étudié\nTu as étudié\nNous avons étudié\nIls ont étudié","J'étudierai\nTu étudieras\nNous étudierons\nIls étudieront","J'étudie tous les jours."],
-es:["Yo estudio\nTú estudias\nNosotros estudiamos\nEllos estudian","Yo estudié\nTú estudiaste\nNosotros estudiamos\nEllos estudiaron","Yo estudiaré\nTú estudiarás\nNosotros estudiaremos\nEllos estudiarán","Estudio todos los días."],
-c:"O inglês usa studied no passado e will study no futuro. O francês usa o auxiliar avoir no passado composto. Português e espanhol apresentam terminações semelhantes.",
-d:"Study → studied. Étudier → j'ai étudié."
-},
-{
-v:["aprender","to learn","apprendre","aprender"],
-pt:["Eu aprendo\nVocê aprende\nNós aprendemos\nEles aprendem","Eu aprendi\nVocê aprendeu\nNós aprendemos\nEles aprenderam","Eu aprenderei\nVocê aprenderá\nNós aprenderemos\nEles aprenderão","Eu aprendo novas palavras."],
-en:["I learn\nYou learn\nWe learn\nThey learn","I learned\nYou learned\nWe learned\nThey learned","I will learn\nYou will learn\nWe will learn\nThey will learn","I learn new words."],
-fr:["J'apprends\nTu apprends\nNous apprenons\nIls apprennent","J'ai appris\nTu as appris\nNous avons appris\nIls ont appris","J'apprendrai\nTu apprendras\nNous apprendrons\nIls apprendront","J'apprends de nouveaux mots."],
-es:["Yo aprendo\nTú aprendes\nNosotros aprendemos\nEllos aprenden","Yo aprendí\nTú aprendiste\nNosotros aprendimos\nEllos aprendieron","Yo aprenderé\nTú aprenderás\nNosotros aprenderemos\nEllos aprenderán","Aprendo palabras nuevas."],
-c:"Learn tem passado learned (também learnt). O francês apprendre tem o particípio appris.",
-d:"Learn → learned. Apprendre → appris."
-},
-{
-v:["falar","to speak","parler","hablar"],
-pt:["Eu falo\nVocê fala\nNós falamos\nEles falam","Eu falei\nVocê falou\nNós falamos\nEles falaram","Eu falarei\nVocê falará\nNós falaremos\nEles falarão","Eu falo português."],
-en:["I speak\nYou speak\nWe speak\nThey speak","I spoke\nYou spoke\nWe spoke\nThey spoke","I will speak\nYou will speak\nWe will speak\nThey will speak","I speak Portuguese."],
-fr:["Je parle\nTu parles\nNous parlons\nIls parlent","J'ai parlé\nTu as parlé\nNous avons parlé\nIls ont parlé","Je parlerai\nTu parleras\nNous parlerons\nIls parleront","Je parle portugais."],
-es:["Yo hablo\nTú hablas\nNosotros hablamos\nEllos hablan","Yo hablé\nTú hablaste\nNosotros hablamos\nEllos hablaron","Yo hablaré\nTú hablarás\nNosotros hablaremos\nEllos hablarán","Hablo portugués."],
-c:"Speak é irregular: speak, spoke, spoken. Parler e hablar seguem padrões regulares.",
-d:"Speak → spoke → spoken."
-},
-{
-v:["escrever","to write","écrire","escribir"],
-pt:["Eu escrevo\nVocê escreve\nNós escrevemos\nEles escrevem","Eu escrevi\nVocê escreveu\nNós escrevemos\nEles escreveram","Eu escreverei\nVocê escreverá\nNós escreveremos\nEles escreverão","Eu escrevo uma frase."],
-en:["I write\nYou write\nWe write\nThey write","I wrote\nYou wrote\nWe wrote\nThey wrote","I will write\nYou will write\nWe will write\nThey will write","I write a sentence."],
-fr:["J'écris\nTu écris\nNous écrivons\nIls écrivent","J'ai écrit\nTu as écrit\nNous avons écrit\nIls ont écrit","J'écrirai\nTu écriras\nNous écrirons\nIls écriront","J'écris une phrase."],
-es:["Yo escribo\nTú escribes\nNosotros escribimos\nEllos escriben","Yo escribí\nTú escribiste\nNosotros escribimos\nEllos escribieron","Yo escribiré\nTú escribirás\nNosotros escribiremos\nEllos escribirán","Escribo una frase."],
-c:"Write é irregular: write, wrote, written. Écrire apresenta alterações de radical.",
-d:"Write → wrote → written."
-},
-{
-v:["ler","to read","lire","leer"],
-pt:["Eu leio\nVocê lê\nNós lemos\nEles leem","Eu li\nVocê leu\nNós lemos\nEles leram","Eu lerei\nVocê lerá\nNós leremos\nEles lerão","Eu leio um artigo."],
-en:["I read\nYou read\nWe read\nThey read","I read\nYou read\nWe read\nThey read","I will read\nYou will read\nWe will read\nThey will read","I read an article."],
-fr:["Je lis\nTu lis\nNous lisons\nIls lisent","J'ai lu\nTu as lu\nNous avons lu\nIls ont lu","Je lirai\nTu liras\nNous lirons\nIls liront","Je lis un article."],
-es:["Yo leo\nTú lees\nNosotros leemos\nEllos leen","Yo leí\nTú leíste\nNosotros leímos\nEllos leyeron","Yo leeré\nTú leerás\nNosotros leeremos\nEllos leerán","Leo un artículo."],
-c:"Read tem a mesma escrita no presente e passado, mas pronúncia diferente. Em francês, o particípio é lu.",
-d:"Read: presente /riːd/, passado /rɛd/."
-},
-{
-v:["compreender","to understand","comprendre","comprender"],
-pt:["Eu compreendo\nVocê compreende\nNós compreendemos\nEles compreendem","Eu compreendi\nVocê compreendeu\nNós compreendemos\nEles compreenderam","Eu compreenderei\nVocê compreenderá\nNós compreenderemos\nEles compreenderão","Eu compreendo a pergunta."],
-en:["I understand\nYou understand\nWe understand\nThey understand","I understood\nYou understood\nWe understood\nThey understood","I will understand\nYou will understand\nWe will understand\nThey will understand","I understand the question."],
-fr:["Je comprends\nTu comprends\nNous comprenons\nIls comprennent","J'ai compris\nTu as compris\nNous avons compris\nIls ont compris","Je comprendrai\nTu comprendras\nNous comprendrons\nIls comprendront","Je comprends la question."],
-es:["Yo comprendo\nTú comprendes\nNosotros comprendemos\nEllos comprenden","Yo comprendí\nTú comprendiste\nNosotros comprendimos\nEllos comprendieron","Yo comprenderé\nTú comprenderás\nNosotros comprenderemos\nEllos comprenderán","Comprendo la pregunta."],
-c:"Understand tem passado understood. Em francês, comprendre apresenta particípio compris.",
-d:"Understand → understood. Comprendre → compris."
-},
-{
-v:["viver","to live","vivre","vivir"],
-pt:["Eu vivo\nVocê vive\nNós vivemos\nEles vivem","Eu vivi\nVocê viveu\nNós vivemos\nEles viveram","Eu viverei\nVocê viverá\nNós viveremos\nEles viverão","Eu vivo com esperança."],
-en:["I live\nYou live\nWe live\nThey live","I lived\nYou lived\nWe lived\nThey lived","I will live\nYou will live\nWe will live\nThey will live","I live with hope."],
-fr:["Je vis\nTu vis\nNous vivons\nIls vivent","J'ai vécu\nTu as vécu\nNous avons vécu\nIls ont vécu","Je vivrai\nTu vivras\nNous vivrons\nIls vivront","Je vis avec espoir."],
-es:["Yo vivo\nTú vives\nNosotros vivimos\nEllos viven","Yo viví\nTú viviste\nNosotros vivimos\nEllos vivieron","Yo viviré\nTú vivirás\nNosotros viviremos\nEllos vivirán","Vivo con esperanza."],
-c:"Live é regular: lived. Vivre é irregular e tem particípio vécu.",
-d:"Live → lived. Vivre → vécu."
-}
+{v:['estudar','to study','étudier','estudiar'],
+pt:[['estudo','estudas','estuda','estuda','estuda','estudamos','estudais','estudam','estudam','estudam'],['estudei','estudaste','estudou','estudou','estudou','estudamos','estudastes','estudaram','estudaram','estudaram'],['estudarei','estudarás','estudará','estudará','estudará','estudaremos','estudareis','estudarão','estudarão','estudarão'],'Eu estudo todos os dias.'],
+en:[['study','study','studies','studies','studies','study','study','study'],['studied','studied','studied','studied','studied','studied','studied','studied'],['will study'],'I study every day.'],
+fr:[['étudie','étudies','étudie','étudie','étudie','étudions','étudiez','étudient','étudient'],['ai étudié','as étudié','a étudié','a étudié','a étudié','avons étudié','avez étudié','ont étudié','ont étudié'],['étudierai','étudieras','étudiera','étudiera','étudiera','étudierons','étudierez','étudieront','étudieront'],"J'étudie tous les jours."],
+es:[['estudio','estudias','estudia','estudia','estudia','estudiamos','estudiáis','estudian','estudian','estudian'],['estudié','estudiaste','estudió','estudió','estudió','estudiamos','estudiasteis','estudiaron','estudiaron','estudiaron'],['estudiaré','estudiarás','estudiará','estudiará','estudiará','estudiaremos','estudiaréis','estudiarán','estudiarán','estudiarán'],'Estudio todos los días.'],
+c:'Inglês: he/she/it studies no presente. Francês: passé composé com avoir. Português e espanhol têm terminações pessoais.',d:'Study → studied; étudier → étudié.'},
+{v:['aprender','to learn','apprendre','aprender'],
+pt:[['aprendo','aprendes','aprende','aprende','aprende','aprendemos','aprendeis','aprendem','aprendem','aprendem'],['aprendi','aprendeste','aprendeu','aprendeu','aprendeu','aprendemos','aprendestes','aprenderam','aprenderam','aprenderam'],['aprenderei','aprenderás','aprenderá','aprenderá','aprenderá','aprenderemos','aprendereis','aprenderão','aprenderão','aprenderão'],'Eu aprendo novas palavras.'],
+en:[['learn','learn','learns','learns','learns','learn','learn','learn'],['learned'],['will learn'],'I learn new words.'],
+fr:[['apprends','apprends','apprend','apprend','apprend','apprenons','apprenez','apprennent','apprennent'],['ai appris','as appris','a appris','a appris','a appris','avons appris','avez appris','ont appris','ont appris'],['apprendrai','apprendras','apprendra','apprendra','apprendra','apprendrons','apprendrez','apprendront','apprendront'],"J'apprends de nouveaux mots."],
+es:[['aprendo','aprendes','aprende','aprende','aprende','aprendemos','aprendéis','aprenden','aprenden','aprenden'],['aprendí','aprendiste','aprendió','aprendió','aprendió','aprendimos','aprendisteis','aprendieron','aprendieron','aprendieron'],['aprenderé','aprenderás','aprenderá','aprenderá','aprenderá','aprenderemos','aprenderéis','aprenderán','aprenderán','aprenderán'],'Aprendo palabras nuevas.'],
+c:'Learned também pode ser learnt. Em francês, apprendre tem particípio appris.',d:'Learn → learned/learnt; apprendre → appris.'},
+{v:['falar','to speak','parler','hablar'],
+pt:[['falo','falas','fala','fala','fala','falamos','falais','falam','falam','falam'],['falei','falaste','falou','falou','falou','falamos','falastes','falaram','falaram','falaram'],['falarei','falarás','falará','falará','falará','falaremos','falareis','falarão','falarão','falarão'],'Eu falo português.'],
+en:[['speak','speak','speaks','speaks','speaks','speak','speak','speak'],['spoke'],['will speak'],'I speak Portuguese.'],
+fr:[['parle','parles','parle','parle','parle','parlons','parlez','parlent','parlent'],['ai parlé','as parlé','a parlé','a parlé','a parlé','avons parlé','avez parlé','ont parlé','ont parlé'],['parlerai','parleras','parlera','parlera','parlera','parlerons','parlerez','parleront','parleront'],'Je parle portugais.'],
+es:[['hablo','hablas','habla','habla','habla','hablamos','habláis','hablan','hablan','hablan'],['hablé','hablaste','habló','habló','habló','hablamos','hablasteis','hablaron','hablaron','hablaron'],['hablaré','hablarás','hablará','hablará','hablará','hablaremos','hablaréis','hablarán','hablarán','hablarán'],'Hablo portugués.'],
+c:'Speak é irregular: speak, spoke, spoken. Parler e hablar seguem padrões regulares.',d:'Speak → spoke → spoken.'},
+{v:['escrever','to write','écrire','escribir'],
+pt:[['escrevo','escreves','escreve','escreve','escreve','escrevemos','escreveis','escrevem','escrevem','escrevem'],['escrevi','escreveste','escreveu','escreveu','escreveu','escrevemos','escrevestes','escreveram','escreveram','escreveram'],['escreverei','escreverás','escreverá','escreverá','escreverá','escreveremos','escrevereis','escreverão','escreverão','escreverão'],'Eu escrevo uma frase.'],
+en:[['write','write','writes','writes','writes','write','write','write'],['wrote'],['will write'],'I write a sentence.'],
+fr:[['écris','écris','écrit','écrit','écrit','écrivons','écrivez','écrivent','écrivent'],['ai écrit','as écrit','a écrit','a écrit','a écrit','avons écrit','avez écrit','ont écrit','ont écrit'],['écrirai','écriras','écrira','écrira','écrira','écrirons','écrirez','écriront','écriront'],"J'écris une phrase."],
+es:[['escribo','escribes','escribe','escribe','escribe','escribimos','escribís','escriben','escriben','escriben'],['escribí','escribiste','escribió','escribió','escribió','escribimos','escribisteis','escribieron','escribieron','escribieron'],['escribiré','escribirás','escribirá','escribirá','escribirá','escribiremos','escribiréis','escribirán','escribirán','escribirán'],'Escribo una frase.'],
+c:'Write é irregular: write, wrote, written. Écrire tem particípio écrit.',d:'Write → wrote → written.'},
+{v:['ler','to read','lire','leer'],
+pt:[['leio','lês','lê','lê','lê','lemos','ledes','leem','leem','leem'],['li','leste','leu','leu','leu','lemos','lestes','leram','leram','leram'],['lerei','lerás','lerá','lerá','lerá','leremos','lereis','lerão','lerão','lerão'],'Eu leio um artigo.'],
+en:[['read','read','reads','reads','reads','read','read','read'],['read'],['will read'],'I read an article.'],
+fr:[['lis','lis','lit','lit','lit','lisons','lisez','lisent','lisent'],['ai lu','as lu','a lu','a lu','a lu','avons lu','avez lu','ont lu','ont lu'],['lirai','liras','lira','lira','lira','lirons','lirez','liront','liront'],'Je lis un article.'],
+es:[['leo','lees','lee','lee','lee','leemos','leéis','leen','leen','leen'],['leí','leíste','leyó','leyó','leyó','leímos','leísteis','leyeron','leyeron','leyeron'],['leeré','leerás','leerá','leerá','leerá','leeremos','leeréis','leerán','leerán','leerán'],'Leo un artículo.'],
+c:'Read tem a mesma grafia no presente e no passado, mas pronúncias diferentes. Em francês, lire → lu.',d:'Read: presente /riːd/; passado /rɛd/.'},
+{v:['compreender','to understand','comprendre','comprender'],
+pt:[['compreendo','compreendes','compreende','compreende','compreende','compreendemos','compreendeis','compreendem','compreendem','compreendem'],['compreendi','compreendeste','compreendeu','compreendeu','compreendeu','compreendemos','compreendestes','compreenderam','compreenderam','compreenderam'],['compreenderei','compreenderás','compreenderá','compreenderá','compreenderá','compreenderemos','compreendereis','compreenderão','compreenderão','compreenderão'],'Eu compreendo a pergunta.'],
+en:[['understand','understand','understands','understands','understands','understand','understand','understand'],['understood'],['will understand'],'I understand the question.'],
+fr:[['comprends','comprends','comprend','comprend','comprend','comprenons','comprenez','comprennent','comprennent'],['ai compris','as compris','a compris','a compris','a compris','avons compris','avez compris','ont compris','ont compris'],['comprendrai','comprendras','comprendra','comprendra','comprendra','comprendrons','comprendrez','comprendront','comprendront'],'Je comprends la question.'],
+es:[['comprendo','comprendes','comprende','comprende','comprende','comprendemos','comprendéis','comprenden','comprenden','comprenden'],['comprendí','comprendiste','comprendió','comprendió','comprendió','comprendimos','comprendisteis','comprendieron','comprendieron','comprendieron'],['comprenderé','comprenderás','comprenderá','comprenderá','comprenderá','comprenderemos','comprenderéis','comprenderán','comprenderán','comprenderán'],'Comprendo la pregunta.'],
+c:'Understand → understood. Comprendre → compris.',d:'Observe a terceira pessoa do singular em inglês: understands.'},
+{v:['viver','to live','vivre','vivir'],
+pt:[['vivo','vives','vive','vive','vive','vivemos','viveis','vivem','vivem','vivem'],['vivi','viveste','viveu','viveu','viveu','vivemos','vivestes','viveram','viveram','viveram'],['viverei','viverás','viverá','viverá','viverá','viveremos','vivereis','viverão','viverão','viverão'],'Eu vivo com esperança.'],
+en:[['live','live','lives','lives','lives','live','live','live'],['lived'],['will live'],'I live with hope.'],
+fr:[['vis','vis','vit','vit','vit','vivons','vivez','vivent','vivent'],['ai vécu','as vécu','a vécu','a vécu','a vécu','avons vécu','avez vécu','ont vécu','ont vécu'],['vivrai','vivras','vivra','vivra','vivra','vivrons','vivrez','vivront','vivront'],'Je vis avec espoir.'],
+es:[['vivo','vives','vive','vive','vive','vivimos','vivís','viven','viven','viven'],['viví','viviste','vivió','vivió','vivió','vivimos','vivisteis','vivieron','vivieron','vivieron'],['viviré','vivirás','vivirá','vivirá','vivirá','viviremos','viviréis','vivirán','vivirán','vivirán'],'Vivo con esperanza.'],
+c:'Live é regular (lived); vivre tem particípio vécu.',d:'Live → lived; vivre → vécu.'}
 ];
-
-const area=document.getElementById("idiomas");
-const data=document.getElementById("data");
-const status=document.getElementById("status");
-const prefixo="4idiomas-v5-verbo-";
-let carregando=false;
-let espera;
-
+const area=document.getElementById('idiomas'),data=document.getElementById('data'),status=document.getElementById('status');
+const prefixo='4idiomas-v5-verbo-';let carregando=false,espera;
 nomes.forEach(([codigo,nome])=>{
- const sec=document.createElement("section");
- const h=document.createElement("h2");
- h.textContent=nome;
- sec.appendChild(h);
- tempos.forEach(tempo=>{
-  const label=document.createElement("label");
-  label.textContent=tempo.charAt(0).toUpperCase()+tempo.slice(1)+" — conjugação";
-  const campo=document.createElement("textarea");
-  campo.id=codigo+"-"+tempo;
-  sec.append(label,campo);
- });
- const label=document.createElement("label");
- label.textContent="Frases de exemplo";
- const exemplo=document.createElement("textarea");
- exemplo.id=codigo+"-exemplos";
- sec.append(label,exemplo);
- const obsLabel=document.createElement("label");
- obsLabel.textContent="Observações e pronúncia";
- const obs=document.createElement("textarea");
- obs.id=codigo+"-observacoes";
- sec.append(obsLabel,obs);
- area.appendChild(sec);
+ const sec=document.createElement('section'),h=document.createElement('h2');h.textContent=nome;sec.appendChild(h);
+ tempos.forEach(tempo=>{const label=document.createElement('label');label.textContent=tempo[0].toUpperCase()+tempo.slice(1)+' — conjugação';const campo=document.createElement('textarea');campo.id=codigo+'-'+tempo;sec.append(label,campo)});
+ for(const [sufixo,titulo] of [['exemplos','Frases de exemplo'],['observacoes','Observações e pronúncia']]){const label=document.createElement('label'),campo=document.createElement('textarea');label.textContent=titulo;campo.id=codigo+'-'+sufixo;sec.append(label,campo)}area.appendChild(sec);
 });
-
-const campos=Array.from(document.querySelectorAll("input:not([type=date]),textarea"));
-
-function hoje(){
- const d=new Date();
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
-}
+const campos=Array.from(document.querySelectorAll('input:not([type=date]),textarea'));
+function hoje(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function chave(){return prefixo+data.value}
-function indice(){
- const p=data.value.split("-").map(Number);
- const n=Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000);
- return ((n%banco.length)+banco.length)%banco.length;
-}
-function preencher(){
- const l=banco[indice()];
- nomes.forEach(([codigo],i)=>{
-  document.getElementById("verbo-"+codigo).value=l.v[i];
-  tempos.forEach((tempo,j)=>{
-   document.getElementById(codigo+"-"+tempo).value=l[codigo][j];
-  });
-  document.getElementById(codigo+"-exemplos").value=l[codigo][3];
-  document.getElementById(codigo+"-observacoes").value="";
- });
- document.getElementById("comparacao").value=l.c;
- document.getElementById("dicas").value=l.d;
-}
-function salvar(){
- if(carregando||!data.value)return;
- const registro={};
- campos.forEach(c=>registro[c.id]=c.value);
- try{
-  localStorage.setItem(chave(),JSON.stringify(registro));
-  status.textContent="✓ Estudo salvo para "+data.value;
- }catch(e){
-  status.textContent="Não foi possível salvar.";
- }
-}
-function carregar(){
- if(!data.value)return;
- clearTimeout(espera);
- carregando=true;
- preencher();
- try{
-  const registro=JSON.parse(localStorage.getItem(chave())||"null");
-  if(registro){
-   campos.forEach(c=>{
-    if(Object.prototype.hasOwnProperty.call(registro,c.id)){
-     
-if(registro[c.id] !== "") c.value=registro[c.id];
-
-    }
-   });
-   status.textContent="✓ Estudo recuperado.";
-  }else{
-   status.textContent="✓ Lição preenchida automaticamente.";
-  }
- }catch(e){
-  status.textContent="✓ Lição preparada.";
- }
- carregando=false;
-}
-function mudarDia(n){
- if(!data.value)return;
- clearTimeout(espera);
- salvar();
- const p=data.value.split("-").map(Number);
- const d=new Date(p[0],p[1]-1,p[2]+n,12);
- data.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
- carregar();
-}
-function restaurar(){
- if(!confirm("Substituir suas alterações pela lição preparada?"))return;
- carregando=true;
- preencher();
- carregando=false;
- salvar();
-}
-campos.forEach(c=>{
- c.addEventListener("input",()=>{
-  if(carregando)return;
-  clearTimeout(espera);
-  espera=setTimeout(salvar,400);
- });
-});
-data.addEventListener("change",carregar);
-data.value=hoje();
-carregar();
-</script>
-</body>
-</html>
+function indice(){const p=data.value.split('-').map(Number),n=Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000);return ((n%banco.length)+banco.length)%banco.length}
+function conjugacao(codigo,formas,tempo){return pronomes[codigo].map((p,i)=>{
+ let forma=formas.length===1?formas[0]:formas[i];
+ if(codigo==='fr'&&i===0&&/^[aeéêiouh]/i.test(forma))return "J'"+forma;
+ return p+' '+forma;
+}).join('\n')}
+function preencher(){const l=banco[indice()];nomes.forEach(([codigo],i)=>{document.getElementById('verbo-'+codigo).value=l.v[i];tempos.forEach((tempo,j)=>{document.getElementById(codigo+'-'+tempo).value=conjugacao(codigo,l[codigo][j],tempo)});document.getElementById(codigo+'-exemplos').value=l[codigo][3];document.getElementById(codigo+'-observacoes').value=''});document.getElementById('comparacao').value=l.c;document.getElementById('dicas').value=l.d}
+function salvar(){if(carregando||!data.value)return;const registro={};campos.forEach(c=>registro[c.id]=c.value);try{localStorage.setItem(chave(),JSON.stringify(registro));status.textContent='✓ Estudo salvo para '+data.value}catch(e){status.textContent='Não foi possível salvar.'}}
+function carregar(){if(!data.value)return;clearTimeout(espera);carregando=true;preencher();try{const registro=JSON.parse(localStorage.getItem(chave())||'null');if(registro){campos.forEach(c=>{if(!Object.prototype.hasOwnProperty.call(registro,c.id))return;const valor=registro[c.id];if(!valor)return;
+ // Substitui somente as conjugações antigas de quatro linhas.
+ if(/^(pt|en|fr|es)-(presente|passado|futuro)$/.test(c.id)&&valor.trim().split(/\r?\n/).length===4)return;
+ c.value=valor});status.textContent='✓ Estudo recuperado; conjugações antigas completadas.'}else status.textContent='✓ Lição preenchida automaticamente.'}catch(e){status.textContent='✓ Lição preparada.'}carregando=false}
+function mudarDia(n){if(!data.value)return;clearTimeout(espera);salvar();const p=data.value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]+n,12);data.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');carregar()}
+function restaurar(){if(!confirm('Substituir suas alterações pela lição preparada?'))return;carregando=true;preencher();carregando=false;salvar()}
+campos.forEach(c=>c.addEventListener('input',()=>{if(carregando)return;clearTimeout(espera);espera=setTimeout(salvar,400)}));
+data.addEventListener('change',carregar);document.getElementById('anterior').onclick=()=>mudarDia(-1);document.getElementById('proximo').onclick=()=>mudarDia(1);document.getElementById('salvar').onclick=salvar;document.getElementById('restaurar').onclick=restaurar;data.value=hoje();carregar();
+</script></body></html>
