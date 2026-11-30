@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>4-Idiomas 5.1 — Imersão (teste)</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#1e293b;--deep:#0f172a;--line:#64748b;--text:#f1f5f9;--muted:#cbd5e1;--blue:#2563eb;--ok:#a7f3d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);margin:0;font:16px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:960px;margin:auto;padding:18px 14px 44px}h1{font-size:26px;margin:.15em 0;color:#93c5fd}h2{font-size:20px;color:#fbbf24;margin:0 0 .6em}h3{font-size:17px;margin:12px 0 8px}p{margin:8px 0 12px}
+nav,.flex,.controls,.tabs,.news{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{margin:14px 0 18px}a,.btn,button{border-radius:9px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;font:inherit;text-decoration:none;cursor:pointer;border:0;background:var(--blue);color:#fff}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}button.secondary,a.secondary{background:#334155}button.danger{background:#9f1239}button.tab{background:#334155;flex:1;min-width:120px}button.tab[aria-selected="true"]{background:#2563eb;box-shadow:inset 0 -3px #bae6fd;font-weight:700}
+section{background:var(--panel);padding:16px;margin:16px 0;border-radius:12px}label{display:block;font-weight:700;margin:11px 0 5px}input,textarea,select{font:inherit;width:100%;padding:11px;background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:8px}textarea{min-height:90px;resize:vertical}input[type=date]{max-width:240px}input[type=checkbox]{width:21px;height:21px;accent-color:#0d9488}label.check{display:flex;gap:10px;align-items:center;font-weight:600;margin:12px 0}small,.hint{color:var(--muted);font-size:14px}.note{border-left:4px solid #38bdf8;background:#172f48;padding:12px;border-radius:7px}.stage{background:#172f48;padding:11px;border-radius:9px;margin:10px 0}.suggest{background:#0f253c;border-radius:9px;padding:12px}.news a{background:#334155;flex:1;min-width:165px}.video-box{aspect-ratio:16/9;background:#020617;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);text-align:center;margin:14px 0;max-height:480px}.video-box iframe{width:100%;height:100%;border:0}.video-box p{padding:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin-top:12px}.controls button{flex:1;min-width:135px}.status{min-height:24px;color:var(--ok);margin-top:11px}.pill{font-size:13px;color:#bae6fd}.muted{color:var(--muted)}.hidden{display:none!important}footer{margin-top:22px;color:#94a3b8;font-size:13px}
+@media(max-width:650px){.two{grid-template-columns:1fr}h1{font-size:23px}section{padding:13px}main{padding:14px 10px 35px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>🌍 4-Idiomas — Imersão 5.1</h1>
+  <p class="note"><strong>Versão experimental.</strong> Pratique a compreensão oral com vídeos curtos (idealmente de 2 a 5 minutos) em inglês, francês e espanhol, preferencialmente <strong>sem legendas</strong>. Seus apontamentos ficam armazenados neste navegador e neste endereço de teste.</p>
+</header>
+<nav aria-label="Navegação">
+  <a href="index.html">🏠 Artigos</a>
+  <a href="musicas-v44.html">🎵 Músicas</a>
+  <a href="pronuncia-v51-voz-teste.html">🎤 Pronúncia 5.1</a>
+</nav>
+<section>
+  <h2>📅 Data do estudo</h2>
+  <label for="studyDate">Selecione o dia</label>
+  <input type="date" id="studyDate">
+  <div class="controls">
+    <button id="prevDay" type="button" class="secondary">⬅️ Dia anterior</button>
+    <button id="nextDay" type="button" class="secondary">Próximo dia ➡️</button>
+  </div>
+  <p class="hint">Cada data guarda os três idiomas separadamente. Use o botão “Salvar agora” ou continue digitando: o conteúdo é salvo automaticamente.</p>
+</section>
+<section>
+  <h2>🎧 Escolha o idioma</h2>
+  <div class="tabs" role="tablist" aria-label="Idioma da imersão">
+    <button id="tab-en" class="tab" role="tab" type="button" aria-controls="studyPanel" aria-selected="true" data-lang="en">🇬🇧 Inglês</button>
+    <button id="tab-fr" class="tab" role="tab" type="button" aria-controls="studyPanel" aria-selected="false" data-lang="fr">🇫🇷 Francês</button>
+    <button id="tab-es" class="tab" role="tab" type="button" aria-controls="studyPanel" aria-selected="false" data-lang="es">🇪🇸 Espanhol</button>
+  </div>
+  <div id="studyPanel" role="tabpanel" aria-labelledby="tab-en">
+    <h3 id="languageHeading">🇬🇧 Exercício de inglês</h3>
+    <p class="stage"><strong>Como estudar:</strong> escolha um trailer, filme curto ou reportagem de 2–5 minutos no idioma selecionado. Assista uma vez sem legendas, registre o que compreendeu e depois assista novamente. Se aparecer CC/Legendas no player, desative manualmente.</p>
+    <div class="suggest">
+      <strong>Encontrar um vídeo curto</strong>
+      <p class="hint" id="searchDescription">Procure vídeos com fala em inglês, sem legendas, e de preferência com duração de 2 a 5 minutos.</p>
+      <a id="searchVideo" href="https://www.youtube.com/results?search_query=short+English+movie+trailer+2+minutes+no+subtitles" target="_blank" rel="noopener noreferrer">🔎 Pesquisar vídeos no YouTube</a>
+    </div>
+    <div class="two">
+      <div><label for="videoTitle">Título do vídeo</label><input id="videoTitle" placeholder="Ex.: Um trailer sobre amizade"></div>
+      <div><label for="duration">Duração aproximada</label><select id="duration"><option value="">Não informada</option><option value="2">2 minutos</option><option value="3">3 minutos</option><option value="4">4 minutos</option><option value="5">5 minutos</option><option value="other">Outra duração</option></select></div>
+    </div>
+    <label for="videoUrl">Link do vídeo no YouTube</label>
+    <input id="videoUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="controls">
+      <button type="button" id="watchHere">▶️ Assistir aqui</button>
+      <a id="watchYoutube" href="https://www.youtube.com/" class="secondary hidden" target="_blank" rel="noopener noreferrer">↗️ Abrir no YouTube</a>
+    </div>
+    <div id="videoBox" class="video-box" aria-label="Área para assistir ao vídeo"><p>📺 Escolha um vídeo e cole o link acima para assisti-lo aqui.</p></div>
+    <p class="hint">Alguns vídeos não permitem reprodução incorporada. Nesses casos, use “Abrir no YouTube”. Legendas e duração dependem do vídeo escolhido.</p>
+    <label for="heardWords">🔤 Palavras e expressões que ouvi</label>
+    <textarea id="heardWords" placeholder="Anote algumas palavras que conseguiu identificar..."></textarea>
+    <label for="summary">📝 O que compreendi (em português ou no idioma estudado)</label>
+    <textarea id="summary" placeholder="Descreva brevemente o que aconteceu no vídeo..."></textarea>
+    <label for="newPhrase">💬 Uma frase para praticar em voz alta</label>
+    <textarea id="newPhrase" placeholder="Escreva uma frase curta para repetir depois..."></textarea>
+    <label for="observations">📓 Observações pessoais</label>
+    <textarea id="observations" placeholder="O que foi fácil? O que precisa ser revisto?"></textarea>
+    <label class="check" for="completed"><input type="checkbox" id="completed"> Concluí a imersão deste idioma nesta data</label>
+    <div class="controls">
+      <button id="saveNow" type="button">💾 Salvar agora</button>
+      <button id="clearDay" type="button" class="danger">🗑️ Limpar somente esta data</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Pronto para estudar.</div>
+  </div>
+</section>
+<section>
+  <h2>📰 Jornais internacionais</h2>
+  <p>Para complementar a imersão, acompanhe notícias reais no idioma original. São sites externos que podem ter vídeos de várias durações e legendas.</p>
+  <div class="news">
+    <a href="https://edition.cnn.com/" target="_blank" rel="noopener noreferrer">🇬🇧 CNN — Inglês ↗</a>
+    <a href="https://www.france24.com/fr/" target="_blank" rel="noopener noreferrer">🇫🇷 France 24 — Francês ↗</a>
+    <a href="https://www.bbc.com/mundo" target="_blank" rel="noopener noreferrer">🇪🇸 BBC News Mundo ↗</a>
+  </div>
+</section>
+<footer>4-Idiomas 5.1 — Página experimental de Imersão. Sem conta, sem sincronização entre aparelhos. Os dados são salvos no armazenamento local do navegador, separado do aplicativo 5.0. Os links externos e os vídeos podem mudar ao longo do tempo.</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const SETTINGS={
+ en:{heading:'🇬🇧 Exercício de inglês',description:'Procure trailers, filmes curtos ou reportagens com falas em inglês, idealmente de 2 a 5 minutos e sem legendas.',search:'short English movie trailer 2 3 minutes no subtitles'},
+ fr:{heading:'🇫🇷 Exercice de français',description:'Procure bandes-annonces, courts métrages ou reportages com falas em francês, idealmente de 2 a 5 minutos e sem legendas.',search:'bande annonce film français 2 minutes sans sous titres'},
+ es:{heading:'🇪🇸 Ejercicio de español',description:'Procure tráilers, cortometrajes ou reportagens com falas em espanhol, idealmente de 2 a 5 minutos e sem legendas.',search:'trailer oficial español 2 minutos sin subtítulos'}
+};
+const FIELDS=['videoTitle','duration','videoUrl','heardWords','summary','newPhrase','observations','completed'];
+const PREFIX='4idiomas-v51-imersao-';
+let currentLang='en';
+let hasShownStorageError=false;
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+$('studyDate').value=today();
+function key(){return PREFIX+$('studyDate').value+'-'+currentLang;}
+function status(msg){$('status').textContent=msg;}
+function readFields(){const o={};FIELDS.forEach(id=>o[id]=id==='completed'?$(id).checked:$(id).value);return o;}
+function assignFields(o){FIELDS.forEach(id=>{if(id==='completed')$(id).checked=Boolean(o[id]);else $(id).value=typeof o[id]==='string'?o[id]:'';});}
+function save(showMessage=false){if(!$('studyDate').value)return;try{localStorage.setItem(key(),JSON.stringify(readFields()));if(showMessage)status('✅ Anotações salvas para '+$('studyDate').value+' — '+SETTINGS[currentLang].heading+'.');}catch(e){if(!hasShownStorageError||showMessage)status('⚠️ O navegador não permitiu salvar. Copie suas anotações antes de sair.');hasShownStorageError=true;}}
+function load(){stopVideo();let stored={};try{const raw=localStorage.getItem(key());if(raw)stored=JSON.parse(raw)||{};}catch(e){status('⚠️ Não foi possível ler os dados salvos neste navegador.');}assignFields(stored);updateYoutubeLink();status('📅 '+$('studyDate').value+' — '+SETTINGS[currentLang].heading+'. Pronto para estudar.');}
+function choose(lang){if(!SETTINGS[lang])return;currentLang=lang;document.querySelectorAll('.tab').forEach(b=>{const selected=b.dataset.lang===lang;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});$('studyPanel').setAttribute('aria-labelledby','tab-'+lang);$('languageHeading').textContent=SETTINGS[lang].heading;$('searchDescription').textContent=SETTINGS[lang].description;$('searchVideo').href='https://www.youtube.com/results?search_query='+encodeURIComponent(SETTINGS[lang].search);load();}
+function youtubeId(value){try{const url=new URL(value.trim());const host=url.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');let id='';if(host==='youtu.be')id=url.pathname.split('/')[1]||'';else if(['youtube.com','youtube-nocookie.com'].includes(host)){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else if(/^\/(?:shorts|embed|live)\//.test(url.pathname))id=url.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch(e){return null;}}
+function stopVideo(){$('videoBox').replaceChildren();const p=document.createElement('p');p.textContent='📺 Escolha um vídeo e cole o link acima para assisti-lo aqui.';$('videoBox').append(p);}
+function updateYoutubeLink(){const id=youtubeId($('videoUrl').value);const a=$('watchYoutube');a.classList.toggle('hidden',!id);a.href=id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/';}
+function play(){const id=youtubeId($('videoUrl').value);if(!id){status('⚠️ Cole um link válido de vídeo do YouTube (endereço de assistir, link curto ou Shorts).');return;}save();const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&cc_load_policy=0';iframe.title='Vídeo em '+SETTINGS[currentLang].heading;iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;$('videoBox').replaceChildren(iframe);status('▶️ Vídeo carregado. Caso apareçam legendas, desative CC no player.');}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.lang)));
+$('studyDate').addEventListener('change',()=>{if($('studyDate').value)load();});
+function day(delta){const value=$('studyDate').value;if(!value)return;const [y,m,d]=value.split('-').map(Number);const dt=new Date(y,m-1,d+delta);const z=n=>String(n).padStart(2,'0');$('studyDate').value=dt.getFullYear()+'-'+z(dt.getMonth()+1)+'-'+z(dt.getDate());load();}
+$('prevDay').addEventListener('click',()=>day(-1));$('nextDay').addEventListener('click',()=>day(1));
+FIELDS.forEach(id=>$(id).addEventListener(id==='completed'||id==='duration'?'change':'input',()=>{save();if(id==='videoUrl'){stopVideo();updateYoutubeLink();}}));
+$('watchHere').addEventListener('click',play);$('saveNow').addEventListener('click',()=>save(true));
+$('clearDay').addEventListener('click',()=>{if(!window.confirm('Apagar somente as anotações de '+SETTINGS[currentLang].heading+' na data '+$('studyDate').value+'?'))return;try{localStorage.removeItem(key());}catch(e){}load();status('🗑️ Anotações deste idioma e desta data apagadas.');});
+choose('en');
+})();
+</script>
+</body>
+</html>
