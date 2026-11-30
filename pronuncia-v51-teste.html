@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>4-Idiomas 5.1 — Pronúncia (teste)</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:17px;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif;line-height:1.55;max-width:900px;margin-inline:auto}
+h1{color:#93c5fd;font-size:24px} h2{color:#fbbf24;font-size:20px} nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0} nav a,button{display:inline-block;padding:11px 13px;background:#2563eb;color:#fff;border:0;border-radius:9px;text-decoration:none;font-size:15px;cursor:pointer;margin:5px 5px 5px 0} button:disabled{opacity:.6;cursor:wait}
+section{background:#1e293b;border-radius:12px;padding:16px;margin:15px 0} label{display:block;font-weight:bold;margin:12px 0 5px} textarea,input,select{width:100%;padding:11px;border:1px solid #64748b;border-radius:8px;background:#0f172a;color:#fff;font:inherit} textarea{min-height:88px} .hint{color:#cbd5e1;font-size:14px} .notice{border-left:4px solid #38bdf8;padding:10px;background:#172f48} .status{color:#a7f3d0;min-height:25px} .row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row>*{flex:1;min-width:130px}.row button{flex:0 1 auto}.translation{min-height:70px} .danger{background:#9f1239} .example{background:#172f48;padding:10px;border-radius:8px;white-space:pre-wrap}.tag{font-size:13px;color:#bae6fd}
+</style>
+</head>
+<body>
+<h1>🌍 4-Idiomas — Pronúncia 5.1</h1>
+<p class="notice"><strong>Versão experimental.</strong> Esta página não altera o aplicativo 5.0 nem os textos já salvos. A tradução requer internet; a voz depende dos idiomas instalados no navegador/dispositivo.</p>
+<nav><a href="index.html">🏠 Artigos</a><a href="pronuncia.html">🗣️ Pronúncia 5.0</a><a href="gramatica.html">📚 Gramática</a></nav>
+<section>
+<h2>📅 Estudo do dia</h2>
+<label for="data">Data</label><input type="date" id="data">
+<div class="row"><button type="button" onclick="mudarDia(-1)">⬅️ Dia anterior</button><button type="button" onclick="mudarDia(1)">Próximo dia ➡️</button></div>
+<p class="hint">Suas anotações nesta página são salvas por data e não substituem as anotações da versão 5.0.</p>
+</section>
+<section>
+<h2>🔊 Ouvir nos três idiomas</h2>
+<label for="idioma">Idioma</label><select id="idioma"><option value="en-US">🇬🇧 Inglês</option><option value="fr-FR">🇫🇷 Francês</option><option value="es-ES">🇪🇸 Espanhol</option></select>
+<label for="velocidade">Velocidade</label><select id="velocidade"><option value="0.7">🐢 Lenta</option><option value="1" selected>▶️ Normal</option><option value="1.2">⚡ Rápida</option></select>
+<p id="exemplo" class="example"></p><div class="row"><button type="button" id="ouvirExemplo">🔊 Ouvir exercício</button><button type="button" id="parar">⏹️ Parar</button></div>
+<label for="minhaFrase">Minha frase ou palavra</label><textarea id="minhaFrase" placeholder="Escreva uma frase no idioma selecionado"></textarea>
+<button id="ouvirFrase" type="button">🔊 Ouvir minha frase</button>
+<p class="hint">Em frases curtas ou com palavras parecidas entre idiomas, a identificação automática pode falhar. Por isso, selecione o idioma acima.</p>
+</section>
+<section>
+<h2>🌐 Traduzir do português</h2>
+<label for="portugues">Minha frase em português</label><textarea id="portugues" placeholder="Ex.: Aprender um idioma abre novas oportunidades."></textarea>
+<div class="row"><button type="button" data-translate="en">🇬🇧 Traduzir inglês</button><button type="button" data-translate="fr">🇫🇷 Traduzir francês</button><button type="button" data-translate="es">🇪🇸 Traduzir espanhol</button></div>
+<p class="hint">Serviço gratuito MyMemory: pode limitar pedidos e apresentar traduções imprecisas. Revise o texto antes de estudar.</p>
+<div id="outputs"></div>
+</section>
+<section><h2>📝 Minhas observações</h2><label for="notas">Anotações da data selecionada</label><textarea id="notas" placeholder="Registre dúvidas e sons difíceis..."></textarea></section>
+<p id="status" class="status" role="status" aria-live="polite">Pronto para estudar.</p>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const examples=[
+{en:'Good morning, my friend!',fr:'Bonjour, mon ami !',es:'¡Buenos días, amigo mío!'},
+{en:'Practice makes progress possible.',fr:'La pratique nous aide à progresser.',es:'La práctica nos ayuda a progresar.'},
+{en:'Never stop being curious.',fr:"N'arrêtez jamais d'être curieux.",es:'Nunca dejes de sentir curiosidad.'},
+{en:'Listen carefully and repeat slowly.',fr:'Écoutez attentivement et répétez lentement.',es:'Escucha con atención y repite despacio.'},
+{en:'Today I will learn with joy.',fr:"Aujourd'hui, j'apprendrai avec joie.",es:'Hoy aprenderé con alegría.'},
+{en:'I believe in lifelong learning.',fr:"Je crois à l'apprentissage tout au long de la vie.",es:'Creo en el aprendizaje durante toda la vida.'},
+{en:'Every day brings a new opportunity.',fr:'Chaque jour apporte une nouvelle occasion.',es:'Cada día trae una nueva oportunidad.'}];
+const names={en:'🇬🇧 Inglês',fr:'🇫🇷 Francês',es:'🇪🇸 Espanhol'};
+const locales={en:'en-US',fr:'fr-FR',es:'es-ES'};
+const prefix='4idiomas-v51-pronuncia-';
+const fields=['minhaFrase','portugues','notas','saida-en','saida-fr','saida-es'];
+function key(field){return prefix+$('data').value+'-'+field}
+function save(id){try{localStorage.setItem(key(id),$(id).value)}catch(e){statusMsg('Não foi possível salvar neste navegador.')}}
+function statusMsg(msg){$('status').textContent=msg}
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function updateExample(){const n=Math.floor(Date.parse($('data').value+'T12:00:00Z')/86400000);const e=examples[((n%examples.length)+examples.length)%examples.length];$('exemplo').textContent=e[$('idioma').value.slice(0,2)]}
+function load(){fields.forEach(id=>{$(id).value=localStorage.getItem(key(id))||''});updateExample();statusMsg('Estudo do dia '+$('data').value+' carregado.')}
+window.mudarDia=function(delta){const p=$('data').value.split('-').map(Number);const d=new Date(p[0],p[1]-1,p[2]+delta);$('data').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');load()};
+function speak(text,lang){if(!('speechSynthesis' in window)){statusMsg('Este navegador não oferece leitura de voz.');return}if(!text.trim()){statusMsg('Escreva uma frase primeiro.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=Number($('velocidade').value);u.onerror=()=>statusMsg('Não foi possível reproduzir a voz neste dispositivo.');speechSynthesis.speak(u);statusMsg('Reproduzindo '+lang+'...')}
+$('ouvirExemplo').onclick=()=>speak($('exemplo').textContent,$('idioma').value);
+$('ouvirFrase').onclick=()=>speak($('minhaFrase').value,$('idioma').value);
+$('parar').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();statusMsg('Leitura interrompida.')};
+$('idioma').onchange=updateExample;
+$('data').onchange=load;
+const outs=$('outputs');
+for(const lang of ['en','fr','es']){const sec=document.createElement('div');sec.innerHTML='<label for="saida-'+lang+'">'+names[lang]+' — tradução</label><textarea class="translation" id="saida-'+lang+'" placeholder="A tradução aparecerá aqui e poderá ser corrigida"></textarea><button type="button" id="ouvir-'+lang+'">🔊 Ouvir tradução em '+names[lang].split(' ')[1]+'</button>';outs.appendChild(sec);$('ouvir-'+lang).onclick=()=>speak($('saida-'+lang).value,locales[lang]);}
+fields.forEach(id=>$(id).addEventListener('input',()=>save(id)));
+async function translate(lang,btn){const phrase=$('portugues').value.trim();if(!phrase){statusMsg('Escreva primeiro sua frase em português.');return}if(phrase.length>450){statusMsg('Use uma frase curta (até 450 caracteres) para evitar limites do tradutor.');return}btn.disabled=true;statusMsg('Traduzindo para '+names[lang]+'...');try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(phrase)+'&langpair=pt-BR%7C'+lang;const response=await fetch(url);if(!response.ok)throw Error('Serviço indisponível');const data=await response.json();if(Number(data.responseStatus)!==200||!data.responseData||!data.responseData.translatedText)throw Error(data.responseDetails||'Não foi possível traduzir');const decoded=document.createElement('textarea');decoded.innerHTML=data.responseData.translatedText;const translated=decoded.value;if(/MYMEMORY WARNING|QUERY LENGTH LIMIT|USAGE LIMIT/i.test(translated))throw Error('Limite de tradução do serviço atingido');$('saida-'+lang).value=translated;save('saida-'+lang);statusMsg('Tradução para '+names[lang]+' concluída. Revise o resultado antes de estudar.')}catch(e){statusMsg('Tradução não concluída: '+e.message+'. Confira a internet ou tente novamente mais tarde.')}finally{btn.disabled=false}}
+document.querySelectorAll('[data-translate]').forEach(btn=>btn.onclick=()=>translate(btn.dataset.translate,btn));
+$('data').value=localDay();load();
+})();
+</script>
+</body>
+</html>
