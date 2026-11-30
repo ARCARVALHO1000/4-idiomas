@@ -1,4 +1,4 @@
-const CACHE_NAME = '4-idiomas-v4-4c um';
+const CACHE_NAME = '4-idiomas-v5-1 ';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
